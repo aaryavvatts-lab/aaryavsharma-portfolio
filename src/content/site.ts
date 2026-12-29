@@ -135,6 +135,61 @@ export const websites: Build[] = [
   },
 ];
 
+/* ---------- Project series: one site, five small projects each ---------- */
+
+export type SeriesPart = { name: string; question: string; answer: string; href: string; img: string };
+
+export type Series = Build & { source: string; code: string; parts: SeriesPart[] };
+
+export const series: Series[] = [
+  {
+    id: 'clearmri',
+    name: 'ClearMRI',
+    kind: 'Five projects on one brain MRI',
+    role: 'I built the projects and the website',
+    summary:
+      'Software can turn a brain scan into a number, like how much gray matter there is. I built a simple version of that software, graded it, and then broke it on purpose to see which mistakes the number hides. Every project has something to try, and the site also has a plain guide to reading an MRI.',
+    stats: [
+      { value: '89.5%', label: 'of the brain sorted the same way as the scan’s own tissue maps' },
+      { value: '85.9%', label: 'of the mistakes sit where two tissues mix' },
+    ],
+    links: [{ label: 'Visit ClearMRI', href: 'https://clearmri.vercel.app/', external: true }],
+    code: 'https://github.com/aaryavvatts-lab/clearmri',
+    source: 'ICBM 2009a brain template, an average of 152 people, McGill University',
+    image: { src: '/img/shots/clearmri.webp', alt: 'The ClearMRI home page, with a 3D brain.', w: 1200, h: 750 },
+    parts: [
+      { name: 'Get the brain', question: 'What is an MRI made of?', answer: '1,882,989 tiny cubes, called voxels.', href: 'https://clearmri.vercel.app/projects/get-the-brain', img: '/img/series/mri-1.webp' },
+      { name: 'Sort the tissue', question: 'How does software measure a brain?', answer: 'The simplest way is to sort it by brightness.', href: 'https://clearmri.vercel.app/projects/sort-the-tissue', img: '/img/series/mri-2.webp' },
+      { name: 'Find the mistakes', question: 'Where does it get it wrong?', answer: 'Mostly at the borders between tissues.', href: 'https://clearmri.vercel.app/projects/find-the-mistakes', img: '/img/series/mri-3.webp' },
+      { name: 'The scanner trap', question: 'Can the scanner change the result?', answer: 'Yes. 24.3% less gray matter at the top of the same brain.', href: 'https://clearmri.vercel.app/projects/the-scanner-trap', img: '/img/series/mri-4.webp' },
+      { name: 'The shuffle test', question: 'Can a normal number still be wrong?', answer: 'Yes. Scramble the brain and the volume stays the same.', href: 'https://clearmri.vercel.app/projects/the-shuffle-test', img: '/img/series/mri-5.webp' },
+    ],
+  },
+  {
+    id: 'clearplaque',
+    name: 'ClearPlaque',
+    kind: 'Five projects on Alzheimer’s fibrils',
+    role: 'I built the projects and the website',
+    summary:
+      'Alzheimer’s plaques are made of fibrils: thousands of copies of a small peptide, amyloid-beta, stacked into long threads. I ran the same five measurements on 11 published structures, from the 2005 model in textbooks to fibrils taken from patients’ brains. The layers stack the same way in all of them, but the textbook fold is not the one found in the brain.',
+    stats: [
+      { value: '11', label: 'fibril structures measured the same way' },
+      { value: '0 of 3', label: 'fibrils from patients’ brains use the textbook clasp between layers' },
+    ],
+    links: [{ label: 'Visit ClearPlaque', href: 'https://clearplaque.vercel.app/', external: true }],
+    code: 'https://github.com/aaryavvatts-lab/clearplaque',
+    source: '11 structures from the RCSB Protein Data Bank',
+    image: { src: '/img/shots/clearplaque.webp', alt: 'The ClearPlaque home page, with a 3D model of a fibril.', w: 1200, h: 750 },
+    parts: [
+      { name: 'Meet the fibril', question: 'What is in a structure file?', answer: '5 to 18 stacked molecules in each one.', href: 'https://clearplaque.vercel.app/projects/meet-the-fibril/', img: '/img/series/fibril-1.webp' },
+      { name: 'Measure the ladder', question: 'How far apart are the layers?', answer: '4.70 to 5.12 Å in every fibril.', href: 'https://clearplaque.vercel.app/projects/measure-the-ladder/', img: '/img/series/fibril-2.webp' },
+      { name: 'Find the clasp', question: 'What locks each fibril together?', answer: 'Not the textbook clasp, in fibrils from patients.', href: 'https://clearplaque.vercel.app/projects/find-the-clasp/', img: '/img/series/fibril-3.webp' },
+      { name: 'Check the shape', question: 'Do the folds match?', answer: 'The 2005 model is a U. Aβ42 fibrils from patients are S-shaped.', href: 'https://clearplaque.vercel.app/projects/check-the-shape/', img: '/img/series/fibril-4.webp' },
+      { name: 'Run the control', question: 'Is the stacking real, or chance?', answer: 'Real. In all 11, each molecule sits right on its twin.', href: 'https://clearplaque.vercel.app/projects/run-the-control/', img: '/img/series/fibril-5.webp' },
+    ],
+  },
+];
+
 /* ---------- Research projects ---------- */
 
 export type Project = {
